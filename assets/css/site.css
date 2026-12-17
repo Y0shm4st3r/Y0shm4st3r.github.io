@@ -46,6 +46,7 @@
   html{font-size:clamp(1rem, 0.8875rem + 0.35vw, 1.1875rem)}
 
   body{
+    margin:0;
     background:var(--plane); color:var(--ink);
     font-family:var(--body); font-size:1.0625rem; line-height:1.68;
     -webkit-font-smoothing:antialiased;
