@@ -150,7 +150,10 @@
      contribuidores), así no se pierden cuando el repo usa un banner propio. La cinta avanza sola y se arrastra con el mouse o el dedo. */
   (function () {
     var tracks = document.querySelectorAll('.h-track'); if (!tracks.length) return;
-    var USER = 'Y0shm4st3r', EXCLUDE = ['Y0shm4st3r.github.io'], EXTRA = ['UnsyncLabs/dojo-learn', 'UnsyncLabs/kyumoss'], CACHE = 'repos-v2', TTL = 3600e3;
+    // Orden: primero el trabajo de ingeniería, al final la configuración personal; el resto por fecha.
+    var FIRST = ['Y0shm4st3r/ender3-mriscoc-12864-lcd', 'UnsyncLabs/kyumoss', 'UnsyncLabs/dojo-learn'], LAST = ['Y0shm4st3r/dotfiles', 'Y0shm4st3r/cachyos-rog-zephyrus-g16-2024-setup'];
+    function rank(r) { var i = FIRST.indexOf(r.f); return i >= 0 ? i - 10 : LAST.indexOf(r.f) >= 0 ? 10 : 0; }
+    var USER = 'Y0shm4st3r', EXCLUDE = ['Y0shm4st3r.github.io'], EXTRA = ['UnsyncLabs/dojo-learn', 'UnsyncLabs/kyumoss'], CACHE = 'repos-v3', TTL = 3600e3;
     // colores de lenguaje (los de GitHub) para la barra
     var LC = { Python: '#3572A5', Shell: '#89e051', C: '#555555', 'C++': '#f34b7d', JavaScript: '#f1e05a', TypeScript: '#3178c6', Rust: '#dea584', Java: '#b07219', HTML: '#e34c26', CSS: '#663399', Lua: '#000080', Kotlin: '#A97BFF', Go: '#00ADD8', Dockerfile: '#384d54', Makefile: '#427819', 'Vim Script': '#199f4b', QML: '#44a51c', SCSS: '#c6538c' };
     function gh(u) { return fetch('https://api.github.com/' + u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
@@ -166,7 +169,7 @@
         var own = (res[0] || []).filter(function (r) { return !r.fork && !r.private && !r.archived && EXCLUDE.indexOf(r.name) < 0; });
         var all = own.concat(res.slice(1).filter(function (r) { return r && !r.private; }))
           .map(function (r) { return { n: r.name, f: r.full_name, d: r.description || '', l: r.language || '', s: r.stargazers_count, k: r.forks_count, i: r.open_issues_count, p: r.pushed_at, u: r.html_url }; })
-          .sort(function (a, b) { return b.p.localeCompare(a.p); });
+          .sort(function (a, b) { return rank(a) - rank(b) || b.p.localeCompare(a.p); });
         return Promise.all(all.map(function (r) {
           return Promise.all([gh('repos/' + r.f + '/languages'), count('repos/' + r.f + '/contributors')]).then(function (x) { r.g = x[0] || {}; r.c = x[1]; return r; });
         }));
@@ -221,7 +224,7 @@
 
     // Cinta: avanza sola (si no hay "reducir movimiento"), se pausa con el mouse encima y se arrastra.
     function drive(tr) {
-      var x = 0, v = 0, speed = RM ? 0 : 40, drag = false, moved = 0, sx = 0, lx = 0, lt = 0, hover = false, last = performance.now();
+      var x = 0, v = 0, speed = RM ? 0 : 40, drag = false, moved = 0, pid = null, sx = 0, lx = 0, lt = 0, hover = false, last = performance.now();
       var box = tr.parentElement; box.style.cursor = 'grab'; box.style.touchAction = 'pan-y';
       function half() { return tr.scrollWidth / 2; }
       function wrap() { var h = half(); if (h > 0) { while (x <= -h) x += h; while (x > 0) x -= h; } }
@@ -237,17 +240,21 @@
       box.addEventListener('pointerleave', function () { hover = false; });
       box.addEventListener('pointerdown', function (e) {
         if (grid || e.button !== 0) return; drag = true; moved = 0; sx = lx = e.clientX; lt = performance.now(); v = 0;
-        box.setPointerCapture(e.pointerId); box.style.cursor = 'grabbing';
+        pid = e.pointerId;
       });
       box.addEventListener('pointermove', function (e) {
         if (!drag) return; var dx = e.clientX - lx, now = performance.now();
         x += dx; moved += Math.abs(dx); v = dx / Math.max(1, now - lt) * 1000; lx = e.clientX; lt = now;
+        // Capturar el puntero solo al empezar a arrastrar: si se captura en pointerdown,
+        // Chrome entrega el clic a la cinta y no al enlace, y un clic simple no abre el repo.
+        if (moved > 6 && pid !== null && !box.hasPointerCapture(pid)) { box.setPointerCapture(pid); box.style.cursor = 'grabbing'; }
       });
-      function end() { if (!drag) return; drag = false; box.style.cursor = 'grab'; if (performance.now() - lt > 80) v = 0; }
+      function end() { if (!drag) return; drag = false; pid = null; box.style.cursor = 'grab'; if (performance.now() - lt > 80) v = 0; }
       box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
       // si se arrastró, no abrir el repo al soltar
       box.addEventListener('click', function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
       requestAnimationFrame(tick);
     }
   })();
+
 })();

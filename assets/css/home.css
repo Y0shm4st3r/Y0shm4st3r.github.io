@@ -22,7 +22,7 @@
 /* ── Botones ── */
 .h-btn{display:inline-flex;align-items:center;gap:.5rem;font:500 .8rem/1 var(--mono);letter-spacing:.04em;padding:.85rem 1.25rem;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:transparent;transition:border-color .2s,background .2s,color .2s,transform .2s}
 .h-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
-.h-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.h-btn.pri{background:var(--accent-btn);border-color:var(--accent-btn);color:#fff}
 .h-btn.pri:hover{filter:brightness(1.1)}
 .h-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .h-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem}
@@ -35,9 +35,9 @@
 .h-in[hidden]{display:none}
 .h-hero h1,.h-hero .h1{font-family:var(--display);font-size:clamp(3.2rem,7.4vw,8.4rem);font-weight:900;letter-spacing:-.05em;line-height:.9;margin:1.4rem 0;color:#fff}
 .h-thesis{font-size:clamp(1.1rem,1.45vw,1.3rem);line-height:1.55;max-width:38ch!important;color:#C3C2B7;margin:0}
-.h-hero .h-btn{color:#fff;border-color:#3a3a36}.h-hero .h-btn:hover{border-color:#fff}.h-hero .h-btn.pri{border-color:var(--accent)}
+.h-hero .h-btn{color:#fff;border-color:#3a3a36}.h-hero .h-btn:hover{border-color:#fff}.h-hero .h-btn.pri{border-color:var(--accent-btn)}
 .h-facts{display:flex;gap:clamp(1.5rem,3vw,3.5rem);margin:2.6rem 0 0;font:.85rem var(--mono)}
-.h-facts dt{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#898781}.h-facts dd{margin:.2rem 0 0;color:#fff}
+.h-facts dt{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#9A9891}.h-facts dd{margin:.2rem 0 0;color:#fff}
 .h-status{display:inline-flex;align-items:center;gap:.55rem;font:.78rem var(--mono);color:#C3C2B7;border:1px solid #2f2f2c;border-radius:999px;padding:.4rem .9rem;background:#0008}
 .h-dot{width:8px;height:8px;border-radius:50%;background:#2fb36b;animation:h-pulse 2s infinite}
 @keyframes h-pulse{0%{box-shadow:0 0 0 0 #2fb36b80}70%{box-shadow:0 0 0 9px #2fb36b00}100%{box-shadow:0 0 0 0 #2fb36b00}}
@@ -132,13 +132,19 @@
 @media (max-width:680px){
   .h-projects,.h-method .grid{grid-template-columns:1fr}
   /* celular: la imagen arriba y el texto debajo, sin taparse */
-  .h-hero{height:auto;min-height:0}
-  .h-hero canvas{position:relative;display:block;width:100%;height:auto;aspect-ratio:1/1}
-  .h-hero::before{background:linear-gradient(0deg,var(--art) 0,#06040500 22%);bottom:auto;height:100vw}
-  .h-in{height:auto;padding-block:0 3rem}
+  /* En el teléfono va primero el texto (nombre, carrera, resume) y la imagen después. */
+  .h-hero{height:auto;min-height:0;display:flex;flex-direction:column}
+  .h-hero canvas{position:relative;display:block;order:2;width:min(100%,24rem);height:auto;aspect-ratio:1/1;margin:0 auto 1.5rem}
+  .h-hero::before{display:none}
+  .h-in{height:auto;padding-block:2rem 1.5rem}
   .h-hero h1,.h-hero .h1{margin:1rem 0}
   .h-proj:hover,.h-proj:focus-visible{transform:none;box-shadow:none}
   .h-facts{flex-wrap:wrap;gap:1rem 2rem}
 }
 @media (prefers-reduced-motion:reduce){.home *{animation:none!important;transition:none!important}}
 @media print{#bg,.h-hero canvas,.h-marq{display:none}.h-hero{height:auto;background:none;color:#000}.h-hero h1,.h-facts dd{color:#000}}
+
+/* ---------- Hover de botones: los botones con borde se llenan de azul; el azul se invierte a blanco ---------- */
+.h-btn:not(.pri):hover,.h-btn:not(.pri):focus-visible{background:var(--accent-btn);border-color:var(--accent-btn);color:#fff}
+.h-hero .h-btn:not(.pri):hover,.h-contact .h-btn:not(.pri):hover{border-color:var(--accent-btn)}
+.h-btn.pri:hover,.h-btn.pri:focus-visible{background:#fff;border-color:#fff;color:var(--accent-btn);filter:none}

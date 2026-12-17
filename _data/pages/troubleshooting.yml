@@ -17,6 +17,14 @@ mast:
       Real failures across my network, homelab and Linux machines - what I saw, what I ruled out, and what it actually was.
     es: |-
       Fallas reales en mi red, mi homelab y mis máquinas Linux: qué vi, qué descarté y qué era en realidad.
+  # Resumen de 30 segundos: problema, qué hice, resultado (los números salen del propio caso)
+  brief:
+  - en: 'Failures across my network, homelab and Linux machines, where the first place I looked was often the wrong one.'
+    es: 'Fallas en mi red, mi homelab y mis máquinas Linux, donde el primer lugar que miraba muchas veces era el equivocado.'
+  - en: 'Logged every problem across eight sessions and tagged each one twice: the layer where I saw it and the layer where the cause was.'
+    es: 'Registré cada problema en ocho sesiones y etiqueté cada uno dos veces: la capa donde lo vi y la capa donde estaba la causa.'
+  - en: '{same} of {total} entries were fixed in the layer where they appeared. The {crossed} that crossed layers are the ones that needed real diagnosis, and the log keeps the ones I never solved.'
+    es: '{same} de {total} entradas se arreglaron en la capa donde aparecieron. Las {crossed} que cruzaron de capa son las que pidieron diagnóstico de verdad, y el registro guarda también las que nunca resolví.'
   kpis:
   - v: |-
       auto:total
