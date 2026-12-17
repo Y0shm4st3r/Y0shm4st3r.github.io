@@ -17,6 +17,14 @@ mast:
       Self-hosted infrastructure my household uses every day, run with engineering discipline: measure before acting, document afterwards.
     es: |-
       Infraestructura self-hosted que mi casa usa a diario, operada con criterio de ingeniería: se mide antes de actuar y se documenta después.
+  # Resumen de 30 segundos: problema, qué hice, resultado (los números salen del propio caso)
+  brief:
+  - en: 'My family''s photos, the cameras and the internet run on this lab, so a failing disk has to be caught before it dies. The disks reported very different defect counts, and for months I ranked them by the biggest number.'
+    es: 'Las fotos de mi familia, las cámaras y el internet corren en este lab, así que un disco que falla hay que detectarlo antes de que muera. Los discos reportaban cantidades de defectos muy distintas y durante meses los ordené por el número más alto.'
+  - en: 'Divided each disk''s defects by its power-on hours to get a rate, and checked temperature, power cycles and age as possible causes.'
+    es: 'Dividí los defectos de cada disco entre sus horas encendido para sacar una tasa, y revisé temperatura, ciclos de encendido y edad como posibles causas.'
+  - en: 'The disk with 190 defects in ten months was failing faster than the one with 1,947 over seven years, and it sat in the photo pool. Heat, power cuts and age were ruled out: the problem was that disk itself, so the fix was replacing it.'
+    es: 'El disco con 190 defectos en diez meses fallaba más rápido que el de 1,947 en siete años, y estaba en el pool de las fotos. Descarté el calor, los apagones y la edad: el problema era ese disco en sí, así que la solución era cambiarlo.'
   kpis:
   - v: '2'
     l:

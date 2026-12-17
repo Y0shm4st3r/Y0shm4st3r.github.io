@@ -37,3 +37,15 @@ log:
     mit: { en: Mitigated, es: Mitigado }
     open: { en: Open, es: Abierto }
     aban: { en: Abandoned, es: Abandonado }
+
+# Bloque "En 30 segundos" arriba de cada caso
+brief_h:
+  en: In 30 seconds
+  es: En 30 segundos
+brief_l:
+  - en: Problem
+    es: Problema
+  - en: What I did
+    es: Qué hice
+  - en: Result
+    es: Resultado

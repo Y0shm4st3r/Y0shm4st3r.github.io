@@ -22,6 +22,14 @@ mast:
   repo_label:
     en: Firmware source, build steps and mesh analysis on GitHub →
     es: Código del firmware, pasos de compilación y análisis del mesh en GitHub →
+  # Resumen de 30 segundos: problema, qué hice, resultado (los números salen del propio caso)
+  brief:
+  - en: 'The bed probe reported a 1.938 mm spread. Read at face value, the build plate was ruined and the next step was buying one.'
+    es: 'La sonda de la cama reportó 1.938 mm de diferencia. Leído tal cual, la placa estaba arruinada y el siguiente paso era comprarla.'
+  - en: 'Fitted a plane to the 25 probe points: 1.752 mm of the spread was tilt along X, a mounting error. So instead of buying a plate, I equalised the two Z leadscrews by hand, re-trammed the corners and probed again.'
+    es: 'Ajusté un plano a los 25 puntos de la sonda: 1.752 mm de la diferencia eran inclinación en X, un error de montaje. Así que en vez de comprar placa, igualé a mano los dos husillos del Z, reajusté las esquinas y volví a sondear.'
+  - en: 'Range down from 1.938 to 0.180 mm and X tilt 22× lower, with no new plate. Still open: a 0.13 mm residual that is either the plate or the gantry.'
+    es: 'El rango bajó de 1.938 a 0.180 mm y la inclinación en X 22 veces, sin comprar placa. Sigue abierto: un residuo de 0.13 mm que es de la placa o del pórtico.'
   kpis:
   - v: ~2 kg
     l:
