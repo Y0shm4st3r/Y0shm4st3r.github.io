@@ -12,12 +12,15 @@ repos=$(gh api "users/$USER_NAME/repos?per_page=100" --jq '.[] | select(.fork|no
 out="{"; first=1
 for r in $repos "${EXTRA[@]}"; do
   owner=${r%/*}; name=${r#*/}
+  # A private or missing repo (kyumoss today) makes gh print the error JSON and fail: skip it.
   line=$(gh api graphql -f query="{repository(owner:\"$owner\",name:\"$name\"){isPrivate usesCustomOpenGraphImage openGraphImageUrl}}" \
-    --jq '.data.repository | select(.isPrivate|not) | select(.usesCustomOpenGraphImage) | .openGraphImageUrl' 2>/dev/null || true)
-  [ -z "$line" ] && continue
+    --jq '.data.repository | select(.isPrivate|not) | select(.usesCustomOpenGraphImage) | .openGraphImageUrl' 2>/dev/null) || continue
+  # only accept a plain image URL
+  [[ "$line" =~ ^https://[A-Za-z0-9./_-]+$ ]] || continue
   [ $first -eq 1 ] || out+=","; first=0
   out+=$'\n'"  \"$r\": \"$line\""
 done
 out+=$'\n'"}"
 printf '%s\n' "$out" > _data/banners.json
+python3 -c 'import json,sys; json.load(open("_data/banners.json"))' || { echo "banners.json is not valid JSON" >&2; exit 1; }
 echo "banners: $(grep -c '": "' _data/banners.json || true) custom"
