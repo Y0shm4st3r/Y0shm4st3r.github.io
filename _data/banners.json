@@ -1,3 +1,4 @@
 {
-  "UnsyncLabs/dojo-learn": "https://repository-images.githubusercontent.com/1481389740/49c83641-e7ff-48f9-86cd-9f073e405819"
+  "UnsyncLabs/dojo-learn": "https://repository-images.githubusercontent.com/1481389740/49c83641-e7ff-48f9-86cd-9f073e405819",
+  "UnsyncLabs/kyumoss": "{"data":{"repository":null},"errors":[{"type":"NOT_FOUND","path":["repository"],"locations":[{"line":1,"column":2}],"message":"Could not resolve to a Repository with the name 'UnsyncLabs/kyumoss'."}]}"
 }
