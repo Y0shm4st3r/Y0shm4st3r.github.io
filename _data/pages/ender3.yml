@@ -2,6 +2,10 @@
 # Guía de edición: docs/GUIA (PDF) · sección "Editar texto".
 
 mast:
+  img: /assets/img/ender3.webp
+  img_alt:
+    en: Isometric Ender 3 printer with a blue bed-levelling grid
+    es: Impresora Ender 3 isométrica con una malla azul de nivelación de cama
   eyebrow:
     en: 3D Printing · Firmware · Puerto Rico
     es: Impresión 3D · Firmware · Puerto Rico

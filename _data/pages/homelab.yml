@@ -2,6 +2,10 @@
 # Guía de edición: docs/GUIA (PDF) · sección "Editar texto".
 
 mast:
+  img: /assets/img/homelab.webp
+  img_alt:
+    en: Isometric cutaway server with a storage pool, a GPU and containers
+    es: Servidor isométrico en corte con un pool de almacenamiento, una GPU y contenedores
   eyebrow:
     en: Homelab · Puerto Rico
     es: Homelab · Puerto Rico

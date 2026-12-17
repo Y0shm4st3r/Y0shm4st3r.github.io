@@ -1,7 +1,9 @@
 {%- assign m = include.m -%}{%- assign lang = include.lang -%}
 <header class="mast">
+  {%- if m.img %}<figure class="mast-img"><img src="{{ m.img | relative_url }}" alt="{{ m.img_alt[lang] }}" width="1448" height="1086"{% unless include.primary %} loading="lazy"{% endunless %} decoding="async"></figure>{% endif %}
   <div class="eyebrow">{{ m.eyebrow[lang] }}</div>
-  <h1>{{ m.h1[lang] }}</h1>
+  {%- comment -%} Only the first language gets a real h1: the others are hidden copies on the same page. {%- endcomment -%}
+  {%- if include.primary %}<h1>{{ m.h1[lang] }}</h1>{% else %}<p class="h1">{{ m.h1[lang] }}</p>{% endif %}
   <p class="thesis">{% include inline.html v=m.thesis lang=lang %}</p>
   <div class="byline">
     <div><b>{{ site.author }}</b> - {{ site.data.ui.footer_degree[lang] }}</div>

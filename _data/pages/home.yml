@@ -3,8 +3,8 @@
 
 mast:
   eyebrow:
-    en: Computer Engineering · Infrastructure, networking, systems
-    es: Ingeniería de Computadoras · Infraestructura, redes, sistemas
+    en: Computer Engineering · Systems, automation, infrastructure
+    es: Ingeniería de Computadoras · Sistemas, automatización, infraestructura
   h1:
     en: Joshua<br>García Nieves
     es: Joshua<br>García Nieves
@@ -14,8 +14,20 @@ mast:
     es: |-
       Opero la infraestructura self-hosted que mi casa usa a diario, reconstruyo máquinas desde el firmware y documento lo que se rompió, incluso cuando el error fue mío.
   byline:
-    en: Second-year Computer Engineering student, UAGM Gurabo · Self-taught in IT, networking and electronics · Currently focused on Python
-    es: Estudiante de segundo año de Ingeniería de Computadoras, UAGM Gurabo · Autodidacta en IT, redes y electrónica · Actualmente enfocado en Python
+    en: Second-year Computer Engineering student, UAGM Gurabo · Self-taught in IT, networking and electronics
+    es: Estudiante de segundo año de Ingeniería de Computadoras, UAGM Gurabo · Autodidacta en IT, redes y electrónica
+  status:
+    en: Open to internships, co-ops and job opportunities
+    es: Disponible para prácticas, co-ops y oportunidades de empleo
+  facts:
+    - l: { en: Degree, es: Grado }
+      v: { en: B.S. Computer Engineering, es: B.S. Ingeniería de Computadoras }
+    - l: { en: GPA, es: Promedio }
+      v: { en: 3.89 / 4.00, es: 3.89 / 4.00 }
+    - l: { en: Graduation, es: Graduación }
+      v: { en: December 2029, es: Diciembre 2029 }
+    - l: { en: Based in, es: Desde }
+      v: { en: "Cidra, Puerto Rico", es: "Cidra, Puerto Rico" }
 
 intro:
   snum:
@@ -30,8 +42,16 @@ intro:
     es: |-
       Cada sección es un sistema real que construí o mantengo, escrito como se lo entregaría a un compañero de equipo: cuál era el problema, qué medí, qué descarté y qué sigue abierto. Cada número de estas páginas salió de la máquina, no de la memoria.
 
+  go:
+    en: Read the case
+    es: Ver el caso
+
 projects:
   - href: /homelab/
+    img: /assets/img/card-homelab.webp
+    alt:
+      en: Isometric cutaway server with a storage pool, a GPU and containers
+      es: Servidor isométrico en corte con un pool de almacenamiento, una GPU y contenedores
     eyebrow:
       en: Infrastructure · Networking · Storage
       es: Infraestructura · Redes · Almacenamiento
@@ -51,6 +71,10 @@ projects:
       - v: '~22'
         l: { en: services, es: servicios }
   - href: /ender3/
+    img: /assets/img/card-ender3.webp
+    alt:
+      en: Isometric Ender 3 printer with a blue bed-levelling grid
+      es: Impresora Ender 3 isométrica con una malla azul de nivelación de cama
     eyebrow:
       en: Firmware · Electronics · Metrology
       es: Firmware · Electrónica · Metrología
@@ -70,6 +94,10 @@ projects:
       - v: '22×'
         l: { en: less tilt, es: menos inclinación }
   - href: /troubleshooting/
+    img: /assets/img/card-troubleshooting.webp
+    alt:
+      en: Isometric layer stack with one faulty container under a magnifying glass
+      es: Pila de capas isométrica con un contenedor fallando bajo una lupa
     eyebrow:
       en: Postmortems · Linux · Networking
       es: Postmortems · Linux · Redes
@@ -96,6 +124,9 @@ method:
   h2:
     en: How I work
     es: Cómo trabajo
+  p:
+    en: The habits behind every case on this site.
+    es: Los hábitos detrás de cada caso de este sitio.
   items:
     - h:
         en: I measure before I act
@@ -167,37 +198,79 @@ stack:
     en: 03 - Technologies
     es: 03 - Tecnologías
   h2:
-    en: Stack
-    es: Stack
+    en: What I actually use
+    es: Lo que de verdad uso
+  legend:
+    confident: { en: Use regularly, es: Uso a diario }
+    used: { en: Have used, es: He usado }
   groups:
-    - l: { en: Virtualization & storage, es: Virtualización y almacenamiento }
-      chips: [Proxmox VE, KVM / QEMU, LXC, PCIe passthrough, ZFS, TrueNAS SCALE, NFS, SMART / smartd]
     - l: { en: Networking, es: Redes }
-      chips: [802.1Q VLAN, OPNsense, RouterOS, Policy-based routing, NAT · firewall, WireGuard, Tailscale, DHCP · DNS]
-    - l: { en: Services & observability, es: Servicios y observabilidad }
-      chips: [Docker Compose, Immich, Jellyfin, Frigate, Ollama, Netdata, Uptime Kuma, NUT (UPS)]
-    - l: { en: Firmware & electronics, es: Firmware y electrónica }
-      chips: [Marlin 2.1.4, PlatformIO, STM32 (Cortex-M3), G-code, BLTouch, {en: UART over USB, es: UART sobre USB}, {en: Soldering · continuity testing, es: Soldadura · prueba de continuidad}]
-    - l: { en: Analysis & design, es: Análisis y diseño }
-      chips: [{en: Least-squares plane fitting, es: Ajuste de plano por mínimos cuadrados}, {en: Residual analysis, es: Análisis de residuos}, {en: SHA-256 verification, es: Verificación SHA-256}, Fusion 360, OrcaSlicer]
-    - l: { en: Systems & tools, es: Sistemas y herramientas }
-      chips: [Linux (Debian · Arch), Bash, systemd, SSH, Git, Jekyll, {en: Python (learning), es: Python (aprendiendo)}]
+      chips: [802.1Q VLAN, OPNsense, Policy-based routing, NAT · firewall, DHCP · DNS (Unbound), Cloudflare Tunnel, {en: RJ45 cabling · patch panel, es: Cableado RJ45 · patch panel}, {en: Wi-Fi access points, es: Access points Wi-Fi}]
+      used: [MikroTik RouterOS, WireGuard, Tailscale, Wireshark, nmap]
+    - l: { en: Virtualization & storage, es: Virtualización y almacenamiento }
+      chips: [Proxmox VE, LXC, GPU passthrough, ZFS, TrueNAS SCALE, NFS, SMART]
+      used: [KVM / QEMU]
+    - l: { en: Self-hosted services & monitoring, es: Servicios self-hosted y monitoreo }
+      chips: [Immich, Jellyfin, Frigate, {en: IP cameras · NVR, es: Cámaras IP · NVR}, Ollama, Netdata, Uptime Kuma]
+      used: [Docker Compose, NUT (UPS)]
+    - l: { en: Hardware & electronics, es: Hardware y electrónica }
+      chips: [{en: PC and server assembly, es: Ensamblaje de PCs y servidores}, {en: Laptop · console · phone repair, es: Reparación de laptops · consolas · teléfonos}, {en: Multimeter, es: Multímetro}, {en: Bench power supply, es: Fuente de poder de laboratorio}, {en: Soldering, es: Soldadura}, {en: Continuity testing, es: Prueba de continuidad}]
+      used: [{en: Oscilloscope, es: Osciloscopio}, Arduino, Raspberry Pi, {en: Schematics, es: Esquemáticos}, Breadboard, Marlin firmware, STM32, G-code]
+    - l: { en: Design & fabrication, es: Diseño y fabricación }
+      chips: [Fusion 360, OrcaSlicer, {en: FDM 3D printing, es: Impresión 3D FDM}, {en: SHA-256 verification, es: Verificación SHA-256}]
+      used: [SolidWorks, Blender, {en: Least-squares plane fitting, es: Ajuste de plano por mínimos cuadrados}]
+    - l: { en: "Systems, support & programming", es: "Sistemas, soporte y programación" }
+      chips: [Linux (Debian · Arch), systemd, SSH, Bash, Git, {en: Windows install · repair · drivers, es: Windows instalación · reparación · drivers}, {en: End-user support, es: Soporte a usuarios}, Python, Excel VBA, Microsoft Excel]
+      used: [PowerShell, SQL, adb, {en: systemd timers · cron, es: Timers de systemd · cron}, {en: C/C++ (firmware configuration), es: C/C++ (configuración de firmware)}]
+    - l: { en: AI-assisted engineering, es: Ingeniería asistida por IA }
+      chips: [Claude Code, Codex, {en: Multi-agent orchestration, es: Orquestación de varios agentes}, {en: Local LLMs (Ollama), es: LLMs locales (Ollama)}, {en: Writing plans and prompts for agents, es: Planes y prompts para agentes}]
+
+code:
+  snum:
+    en: 04 - On GitHub
+    es: 04 - En GitHub
+  h2:
+    en: Code I've published
+    es: Código que he publicado
+  p:
+    en: Tools, fixes and builds I've released as open source.
+    es: Herramientas, arreglos y builds que he publicado como código abierto.
+  grid_on:
+    en: Show all
+    es: Ver todos
+  grid_off:
+    en: Back to the strip
+    es: Volver a la cinta
+  open:
+    en: Open on GitHub
+    es: Abrir en GitHub
+  stars: { en: Stars, es: Estrellas }
+  forks: { en: Forks, es: Forks }
+  issues: { en: Open issues, es: Issues abiertos }
+  contrib: { en: contributors, es: contribuidores }
+  contrib1: { en: contributor, es: contribuidor }
+  updated:
+    en: Updated
+    es: Actualizado
+  fallback:
+    en: See all repositories on GitHub
+    es: Ver todos los repositorios en GitHub
 
 contact:
   snum:
-    en: 04 - Contact
-    es: 04 - Contacto
+    en: 05 - Contact
+    es: 05 - Contacto
   h2:
-    en: Get in touch
-    es: Contacto
+    en: Let's build something that doesn't go down.
+    es: Construyamos algo que no se caiga.
   p:
     en: |-
-      I'm looking for an internship, co-op or part-time role in IT support, networking, systems or electronics while I finish my degree. The resume below leaves out my phone number; the full version, and detailed operational documentation for any of these systems, are available on request.
+      I'm looking for a Summer 2027 internship, co-op or a role with room to grow in engineering, automation, manufacturing systems, IT/OT or networking while I finish my degree. The resume below leaves out my phone number; the full version, and detailed operational documentation for any of these systems, are available on request.
     es: |-
-      Busco una práctica, co-op o empleo a tiempo parcial en soporte de IT, redes, sistemas o electrónica mientras termino mi bachillerato. El resumé de abajo no incluye mi teléfono; la versión completa y la documentación operativa detallada de cualquiera de estos sistemas están disponibles a solicitud.
+      Busco una práctica de verano 2027, co-op o un empleo donde pueda crecer en ingeniería, automatización, sistemas de manufactura, IT/OT o redes mientras termino mi bachillerato. El resumé de abajo no incluye mi teléfono; la versión completa y la documentación operativa detallada de cualquiera de estos sistemas están disponibles a solicitud.
   resume:
     en: Resume (PDF)
     es: Resumé (PDF)
   email:
-    en: Email
-    es: Email
+    en: Email me
+    es: Escríbeme

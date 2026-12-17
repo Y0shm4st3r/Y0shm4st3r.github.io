@@ -4,10 +4,11 @@ layout: default
 {%- include stats.html -%}
 {%- comment -%} Página de proyecto: todo el contenido sale de _data/pages/{{ page.data }}.yml {%- endcomment -%}
 {%- assign d = site.data.pages[page.data] -%}
+<canvas id="bg" aria-hidden="true"></canvas>
 {%- for lang in site.languages %}
 <div class="loc" data-loc="{{ lang }}" lang="{{ lang }}"{% unless forloop.first %} hidden{% endunless %}>
 <div class="wrap">
-  {% include mast.html m=d.mast lang=lang %}
+  {% include mast.html m=d.mast lang=lang primary=forloop.first %}
   <hr class="hr">
   {%- for s in d.sections %}
   {% include section.html s=s lang=lang %}

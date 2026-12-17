@@ -2,6 +2,10 @@
 # {total}, {same}, {crossed} se reemplazan solos con los números de _data/layer_log.yml.
 
 mast:
+  img: /assets/img/troubleshooting.webp
+  img_alt:
+    en: Isometric layer stack with one faulty container under a magnifying glass
+    es: Pila de capas isométrica con un contenedor fallando bajo una lupa
   eyebrow:
     en: Troubleshooting · Postmortems
     es: Troubleshooting · Postmortems
