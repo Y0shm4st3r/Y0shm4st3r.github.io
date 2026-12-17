@@ -59,7 +59,8 @@ for f in "${FILES[@]}"; do
   fi
   for p in "${PATTERNS[@]}"; do
     # -n número de línea · -i sin distinguir mayúsculas · -E regex extendida
-    if out=$(grep -niE "$p" "$src"); then
+    # Excepción única: en los workflows, "${{ github.token }}" es una referencia al token temporal de Actions, no un secreto.
+    if out=$(grep -niE "$p" "$src" | grep -vF '${{ github.token }}'); then
       echo "⚠  $p   ($f)"; echo "$out" | sed 's/^/     /'; hits=$((hits+1))
     fi
   done

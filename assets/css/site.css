@@ -90,7 +90,7 @@
     font-family:var(--mono);font-size:0.71875rem;letter-spacing:.14em;text-transform:uppercase;
     color:var(--muted);margin-bottom:1.125rem;
   }
-  .mast h1{
+  .mast h1,.mast .h1{
     font-family:var(--display);font-weight:900;
     font-size:clamp(2.375rem,7.5vw,4.25rem);line-height:.94;letter-spacing:-.03em;
     margin:0 0 1.25rem;text-wrap:balance;
@@ -181,11 +181,11 @@
   td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
   tbody tr:last-child td{border-bottom:none}
 
-  .stack{display:grid;gap:1.125rem}
+  .stack{display:grid;gap:1.125rem;padding-bottom:3rem}
   @media(min-width:640px){ .stack{grid-template-columns:1fr 1fr} }
   .sgroup .sl{font-family:var(--mono);font-size:0.65625rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5625rem;padding-bottom:0.4375rem;border-bottom:1px solid var(--grid)}
   .chips{display:flex;flex-wrap:wrap;gap:0.375rem}
-  .chip{font-family:var(--mono);font-size:0.71875rem;background:var(--surface);color:var(--ink-2);border:1px solid var(--grid);border-radius:0.25rem;padding:0.25rem 0.5rem;white-space:nowrap}
+  .chip{font-family:var(--mono);font-size:0.71875rem;background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:0.25rem;padding:0.25rem 0.5rem;white-space:nowrap}
 
   .prac{display:grid;gap:0;border-top:1px solid var(--grid)}
   .prac > div{padding:1.125rem 0;border-bottom:1px solid var(--grid)}
@@ -258,7 +258,7 @@
   .nav a[aria-current="page"]{color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0.25rem 0.25rem 0 0}
   @media(min-width:760px){ .nav{order:0;width:auto;margin:0 auto 0 12px} }
 
-  .mast-home h1{font-size:clamp(2.5rem,8vw,4.625rem)}
+  .mast-home h1,.mast-home .h1{font-size:clamp(2.5rem,8vw,4.625rem)}
   .mast-home .thesis{max-width:40ch}
   .flinks a{color:var(--ink-2)}
   .flinks a:hover{color:var(--accent)}
@@ -276,7 +276,34 @@
   .contact{display:flex;flex-wrap:wrap;gap:0.625rem}
   .cbtn{font-family:var(--mono);font-size:0.75rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:0.25rem;padding:0.5625rem 1rem;background:var(--surface)}
   .cbtn:hover{border-color:var(--accent);color:var(--accent)}
-  .cbtn.pri{border-color:var(--accent);color:var(--accent)}
+  .cbtn.pri{border-color:var(--accent);background:var(--accent);color:#fff}
+  .cbtn.pri:hover{filter:brightness(1.08);color:#fff}
+  .cbtn{transition:border-color .15s ease, color .15s ease, filter .15s ease}
+
+  /* ---------- portada: disponibilidad, botones y datos rápidos ---------- */
+  .mast-home{position:relative}
+  /* Retícula de puntos detrás del nombre: eco de la matriz del logo. Solo decoración. */
+  .mast-home::before{
+    content:"";position:absolute;inset:1.5rem -1rem auto auto;width:min(22rem,55%);height:16rem;z-index:-1;pointer-events:none;
+    background-image:radial-gradient(var(--rule) 1px, transparent 1.2px);background-size:1.125rem 1.125rem;
+    -webkit-mask-image:radial-gradient(ellipse at 70% 40%, #000 20%, transparent 72%);mask-image:radial-gradient(ellipse at 70% 40%, #000 20%, transparent 72%);
+    opacity:.8;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:0.5rem;margin:0.25rem 0 1.25rem;
+    font-family:var(--mono);font-size:0.71875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
+    border:1px solid var(--grid);background:var(--surface);border-radius:999px;padding:0.375rem 0.875rem 0.375rem 0.75rem;
+  }
+  .status .dot{width:0.5rem;height:0.5rem;border-radius:50%;background:var(--s3);box-shadow:0 0 0 0.1875rem color-mix(in srgb, var(--s3) 22%, transparent)}
+  .cta{display:flex;flex-wrap:wrap;gap:0.625rem;margin-bottom:1.75rem}
+  .facts{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:0 0 1.25rem;
+    background:var(--grid);border:1px solid var(--grid);border-radius:0.375rem;overflow:hidden;
+  }
+  @media(min-width:640px){ .facts{grid-template-columns:repeat(4,1fr)} }
+  .facts div{background:var(--surface);padding:0.75rem 0.875rem}
+  .facts dt{font-family:var(--mono);font-size:0.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .facts dd{margin:0.25rem 0 0;font-family:var(--display);font-weight:700;font-size:0.9375rem;line-height:1.3;color:var(--ink)}
   .cmail{font-family:var(--mono);font-size:0.8125rem;color:var(--ink-2);margin:0.75rem 0 0;user-select:all}
 
   .next{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.375rem;letter-spacing:-.015em;margin-bottom:1.375rem;padding-bottom:1.125rem;border-bottom:1px solid var(--grid)}
@@ -291,3 +318,32 @@
     .fig-body svg,.mx-grid{min-width:0!important}
     a{color:inherit}
   }
+
+  /* Stack: sólido = lo uso a diario; punteado = lo he usado. */
+  .chip.used{background:transparent;border-style:dashed;color:var(--ink-2)}
+  .stack-legend{display:flex;gap:0.5rem;margin:0 0 1rem}
+
+  /* ---------- detalles finales (2026-12-16): botones y selector de idioma en forma de píldora, imagen de cabecera ---------- */
+  .langsw{border-radius:999px;padding:2px;gap:2px;background:transparent}
+  .langsw button{border:0;border-radius:999px;padding:0.3125rem 0.75rem;transition:background .2s,color .2s}
+  .langsw button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .cbtn{border-radius:999px;padding:0.625rem 1.125rem;transition:border-color .2s,color .2s,filter .2s,transform .2s}
+  .cbtn:hover{transform:translateY(-1px)}
+  .mast-img{margin:0 0 2rem;background:#060405;border-radius:1rem;overflow:hidden;aspect-ratio:4/3}
+  .mast-img img{display:block;width:100%;height:100%;object-fit:cover}
+  @media(min-width:900px){ .mast-img{aspect-ratio:16/9} .mast-img img{object-fit:contain} }
+
+  /* ---------- fondo animado de las subpáginas (assets/js/bg.js) ----------
+     Se ve en los márgenes; detrás de la columna de texto queda casi invisible para no estorbar la lectura. */
+  /* Subpáginas más anchas (antes 51.25rem): aprovechan pantallas grandes; el párrafo sigue a 66ch para leer cómodo. */
+  body[data-bg]{--colw:64rem}
+  /* el texto llena la columna igual que las tarjetas y gráficos, para que todo quede parejo */
+  body[data-bg] .wrap p,body[data-bg] .figcap,body[data-bg] .chart-sub,body[data-bg] .thesis{max-width:none}
+  body[data-bg] .mast .thesis{max-width:46ch}
+  body[data-bg] .wrap,body[data-bg] .topbar-in{max-width:var(--colw);padding-inline:clamp(1.25rem,3vw,2.5rem)}
+  body[data-bg] #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - var(--colw)/2 - 3rem),#0002 calc(50% - var(--colw)/2 + 2rem),#0002 calc(50% + var(--colw)/2 - 2rem),#000 calc(50% + var(--colw)/2 + 3rem),#000 100%);
+            mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - var(--colw)/2 - 3rem),#0002 calc(50% - var(--colw)/2 + 2rem),#0002 calc(50% + var(--colw)/2 - 2rem),#000 calc(50% + var(--colw)/2 + 3rem),#000 100%)}
+  body[data-bg] .loc{position:relative;z-index:1}
+  @media (max-width:900px){ body[data-bg] #bg{opacity:.5} }
+  @media print{ #bg{display:none} }

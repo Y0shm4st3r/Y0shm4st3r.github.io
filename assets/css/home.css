@@ -1,0 +1,144 @@
+/* Copyright Joshua Garcia Nieves (Y0shm4st3r). Escrito con Claude.
+   Portada (_layouts/home.html). Todo va con prefijo h- o bajo body.home para no chocar con site.css,
+   que sigue mandando en las subpáginas. Colores: los mismos tokens de site.css (--plane, --ink, --accent...). */
+
+.home{--art:#060405;--pad:clamp(1.25rem,4vw,4.5rem);--lift:13px;--sombra:10px;--pop:1.04;--dim:.5}
+.home .h-wrap{padding-inline:var(--pad);max-width:1840px;margin:0 auto}
+.home p{max-width:none}
+.home h2{font-size:clamp(2.2rem,4.6vw,4.2rem);font-weight:800;letter-spacing:-.03em;line-height:1;margin:.5rem 0 0;max-width:none}
+.home h3{text-wrap:balance}
+
+/* ── Barra superior: oscura sobre el hero, normal al bajar ── */
+.home .topbar-in{max-width:1840px;padding-inline:var(--pad)}
+.home .topbar{transition:background .3s,border-color .3s}
+.home .topbar:not(.solid){background:var(--art);border-bottom-color:#ffffff14;backdrop-filter:none}
+.home .topbar:not(.solid) .brand,.home .topbar:not(.solid) .nav a{color:#fff}
+.home .topbar:not(.solid) .nav a:hover{background:#ffffff14}
+.home .topbar:not(.solid) .brand-mark .i{fill:#fff}.home .topbar:not(.solid) .brand-mark .d{fill:#3a3a36}
+.home .topbar:not(.solid) .langsw{border-color:#3a3a36}
+.home .topbar:not(.solid) .langsw button{color:#aaa}
+.home .topbar:not(.solid) .langsw button[aria-pressed="true"]{color:#fff}
+
+/* ── Botones ── */
+.h-btn{display:inline-flex;align-items:center;gap:.5rem;font:500 .8rem/1 var(--mono);letter-spacing:.04em;padding:.85rem 1.25rem;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--ink);background:transparent;transition:border-color .2s,background .2s,color .2s,transform .2s}
+.h-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.h-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.h-btn.pri:hover{filter:brightness(1.1)}
+.h-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.h-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem}
+
+/* ── Hero: siempre oscuro (la imagen es oscura) ── */
+.h-hero{position:relative;height:min(calc(100svh - 3.25rem),1100px);min-height:640px;background:var(--art);color:#fff;overflow:hidden;z-index:2}
+.h-hero canvas{position:absolute;top:0;right:0;height:100%;width:68%}
+.h-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--art) 22%,#06040500 55%),linear-gradient(0deg,var(--art) 0,#06040500 18%)}
+.h-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.h-in[hidden]{display:none}
+.h-hero h1,.h-hero .h1{font-family:var(--display);font-size:clamp(3.2rem,7.4vw,8.4rem);font-weight:900;letter-spacing:-.05em;line-height:.9;margin:1.4rem 0;color:#fff}
+.h-thesis{font-size:clamp(1.1rem,1.45vw,1.3rem);line-height:1.55;max-width:38ch!important;color:#C3C2B7;margin:0}
+.h-hero .h-btn{color:#fff;border-color:#3a3a36}.h-hero .h-btn:hover{border-color:#fff}.h-hero .h-btn.pri{border-color:var(--accent)}
+.h-facts{display:flex;gap:clamp(1.5rem,3vw,3.5rem);margin:2.6rem 0 0;font:.85rem var(--mono)}
+.h-facts dt{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#898781}.h-facts dd{margin:.2rem 0 0;color:#fff}
+.h-status{display:inline-flex;align-items:center;gap:.55rem;font:.78rem var(--mono);color:#C3C2B7;border:1px solid #2f2f2c;border-radius:999px;padding:.4rem .9rem;background:#0008}
+.h-dot{width:8px;height:8px;border-radius:50%;background:#2fb36b;animation:h-pulse 2s infinite}
+@keyframes h-pulse{0%{box-shadow:0 0 0 0 #2fb36b80}70%{box-shadow:0 0 0 9px #2fb36b00}100%{box-shadow:0 0 0 0 #2fb36b00}}
+
+/* ── Secciones ── */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.h-main{position:relative;z-index:1}
+.h-sec{padding:clamp(4rem,9vw,8rem) 0}
+.h-snum{font:.74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.h-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.h-head p{max-width:46ch!important;margin:0;color:var(--ink-2)}
+.h-eye{font:.7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* 01 Proyectos: el único bloque que sobresale y aparta el fondo */
+.h-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,1.6vw,1.6rem)}
+.h-proj{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:var(--surface);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s,box-shadow .35s,border-color .3s}
+.h-proj .pic{background:var(--art);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.h-proj .pic img{width:86%;height:86%;object-fit:contain;transition:transform .8s}
+.h-proj .b{padding:clamp(1.3rem,2vw,2rem);display:flex;flex-direction:column;gap:.9rem;flex:1}
+.h-proj h3{font-size:clamp(1.5rem,2.2vw,2.1rem);font-weight:800;margin:0;line-height:1.1}
+.h-proj p{margin:0;font-size:.98rem;color:var(--ink-2)}
+.h-proj .go{margin-top:auto;font:.82rem var(--mono);color:var(--accent)}
+.h-proj:hover,.h-proj:focus-visible{transform:translate(calc(var(--lift)*-1),calc(var(--lift)*-1)) scale(var(--pop));z-index:3;border-color:var(--accent);box-shadow:var(--sombra) var(--sombra) 0 0 var(--accent);outline:none}
+.h-proj:hover .pic img{transform:scale(1.05)}
+.h-projects:has(.h-proj:hover) .h-proj:not(:hover){opacity:var(--dim);filter:saturate(.6)}
+.h-kpis{display:flex;gap:2rem;flex-wrap:wrap}.h-kpis b{display:block;font:800 clamp(1.6rem,2.4vw,2.2rem) var(--display);color:var(--ink);letter-spacing:-.02em}
+.h-kpis span{font:.68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+/* Método y stack: el cuadro bajo el mouse sobresale y los demás se apagan, pero el fondo NO se aparta (no interrumpe la lectura) */
+.h-method .it,.h-stack .grp{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s,box-shadow .35s,background .3s}
+.h-method .it:hover,.h-stack .grp:hover{transform:translate(-6px,-6px);z-index:3;background:var(--surface);box-shadow:8px 8px 0 0 var(--accent)}
+.h-method .grid:has(.it:hover) .it:not(:hover),.h-stack:has(.grp:hover) .grp:not(:hover){opacity:var(--dim);filter:saturate(.6)}
+
+/* 02 Método */
+.h-method{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.h-method .grid{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--rule);border-top:1px solid var(--rule)}
+.h-method .it{padding:clamp(1.4rem,2.4vw,2.4rem);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--plane) 80%,transparent)}
+.h-method .n{font:900 clamp(2.6rem,4.4vw,4.4rem) var(--display);color:transparent;-webkit-text-stroke:1.5px var(--accent);line-height:1}
+.h-method h3{font-size:clamp(1.15rem,1.5vw,1.4rem);font-weight:800;margin:1.1rem 0 .6rem;line-height:1.15}
+.h-method p{font-size:.96rem;margin:0;color:var(--ink-2)}
+
+/* 03 Stack */
+.h-legend{display:flex;gap:1.4rem;font:.74rem var(--mono);color:var(--muted)}
+.h-legend span::before{content:"";display:inline-block;width:22px;height:12px;border-radius:999px;margin-right:.5rem;vertical-align:-2px;border:1px solid var(--ink-2)}
+.h-legend .u::before{border-style:dashed;border-color:var(--muted)}
+.h-stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);padding:0}
+.h-stack .grp{padding:clamp(1.3rem,2vw,2rem);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--plane) 80%,transparent)}
+.h-stack h3{font-size:1.15rem;font-weight:800;margin:0 0 1rem;display:flex;gap:.7rem;align-items:baseline}.h-stack h3 small{font:.7rem var(--mono);color:var(--accent)}
+.h-stack .chips{gap:.45rem}
+.h-stack .grp{min-width:0}
+.h-stack .chip{white-space:normal;font-size:.8rem;padding:.35rem .75rem;border:1px solid var(--ink-2);border-radius:999px;background:transparent}
+.h-stack .chip.u{border-style:dashed;border-color:var(--muted);color:var(--ink-2)}
+
+/* 04 GitHub: cinta de ancho completo */
+.h-code{border-top:1px solid var(--rule)}
+.h-marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.h-track{display:flex;gap:1.2rem;width:max-content;padding:.5rem var(--pad)}
+.h-track{padding-inline:0;will-change:transform;user-select:none}
+.h-repo{width:clamp(300px,26vw,440px);flex:none;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.h-repo:hover,.h-repo:focus-visible{transform:translateY(-8px) scale(1.03);border-color:var(--accent);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--accent) 55%,transparent);outline:none}
+.h-repo .go{color:var(--accent);opacity:0;transition:opacity .3s}.h-repo:hover .go,.h-repo:focus-visible .go{opacity:1}
+.h-marq{padding-block:14px}
+/* Botón para ver los repos quietos, en cuadrícula */
+.h-codebar{display:flex;justify-content:flex-end;margin:-1.5rem 0 1rem}
+.h-toggle{font:.74rem var(--mono);background:transparent;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:.5rem 1rem;cursor:pointer;transition:border-color .2s,color .2s}
+.h-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.h-code.grid .h-marq{mask-image:none;-webkit-mask-image:none;overflow:visible}
+.h-code.grid .h-track{transform:none!important;width:auto;max-width:1840px;margin:0 auto;padding-inline:var(--pad);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.h-code.grid .h-repo{width:auto}.h-code.grid .h-repo[aria-hidden]{display:none}.h-repo img{aspect-ratio:2/1;width:100%;object-fit:cover;background:var(--surface-2)}
+.h-repo .b{padding:1rem 1.2rem 1.2rem}
+.h-lbar{display:flex;height:6px}.h-lbar i{display:block;min-width:2px}
+.h-owner{font:.7rem var(--mono);color:var(--muted);letter-spacing:.04em}
+.h-langs{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font:.72rem var(--mono);color:var(--ink-2);margin:0 0 .55rem}
+.h-langs i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.4rem;vertical-align:0}
+.h-repo .h-meta{flex-wrap:wrap;gap:.3rem 1rem}.h-repo .h-meta+.h-meta{margin-top:.45rem;justify-content:space-between}.h-repo h3{font-size:1.1rem;font-weight:700;margin:0}
+.h-repo p{font-size:.9rem;margin:.35rem 0 .7rem;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.h-meta{display:flex;gap:1rem;font:.7rem var(--mono);color:var(--muted)}
+
+/* Contacto y pie: oscuros, tapan el fondo animado */
+.h-contact{position:relative;z-index:2;background:var(--art);color:#fff;padding:clamp(4rem,9vw,8rem) 0}
+.h-contact h2{font-size:clamp(2.6rem,6.6vw,6.6rem);font-weight:900;letter-spacing:-.045em;max-width:15ch;color:#fff;margin:.8rem 0 1.4rem}
+.h-contact p{color:#C3C2B7;max-width:62ch!important}
+.h-contact .h-btn{color:#fff;border-color:#3a3a36}.h-contact .h-btn:hover{border-color:#fff}.h-contact .h-btn.pri{border-color:var(--accent)}
+.h-mail{font:.8rem var(--mono);color:#898781!important;margin-top:1.4rem}
+.h-foot{position:relative;z-index:2;margin:0;padding:1.6rem 0 2rem;font:.75rem/1.9 var(--mono);color:#898781;background:var(--art);border-top:1px solid #1d1d1b}
+.h-foot b{color:#fff;font-weight:500}
+
+@media (max-width:1100px){.h-method .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.h-projects{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){
+  .h-projects,.h-method .grid{grid-template-columns:1fr}
+  /* celular: la imagen arriba y el texto debajo, sin taparse */
+  .h-hero{height:auto;min-height:0}
+  .h-hero canvas{position:relative;display:block;width:100%;height:auto;aspect-ratio:1/1}
+  .h-hero::before{background:linear-gradient(0deg,var(--art) 0,#06040500 22%);bottom:auto;height:100vw}
+  .h-in{height:auto;padding-block:0 3rem}
+  .h-hero h1,.h-hero .h1{margin:1rem 0}
+  .h-proj:hover,.h-proj:focus-visible{transform:none;box-shadow:none}
+  .h-facts{flex-wrap:wrap;gap:1rem 2rem}
+}
+@media (prefers-reduced-motion:reduce){.home *{animation:none!important;transition:none!important}}
+@media print{#bg,.h-hero canvas,.h-marq{display:none}.h-hero{height:auto;background:none;color:#000}.h-hero h1,.h-facts dd{color:#000}}

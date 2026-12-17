@@ -10,8 +10,8 @@ footer_note:
   en: Identifying details are removed on purpose; the technical content is complete.
   es: Los datos identificables se omiten a propósito; el contenido técnico está completo.
 footer_degree:
-  en: Computer Engineering, UAGM Gurabo · Currently focused on Python
-  es: Ingeniería de Computadoras, UAGM Gurabo · Actualmente enfocado en Python
+  en: Computer Engineering, UAGM Gurabo · Puerto Rico
+  es: Ingeniería de Computadoras, UAGM Gurabo · Puerto Rico
 matrix:
   row: { en: "Symptom layer ↓", es: "Capa del síntoma ↓" }
   col: { en: "Cause layer →", es: "Capa de la causa →" }

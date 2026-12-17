@@ -1,84 +1,108 @@
 ---
 layout: default
+body_class: home
 ---
+{%- comment -%}
+  Copyright Joshua Garcia Nieves (Y0shm4st3r). Escrito con Claude.
+  Portada a ancho completo. Los textos salen de _data/pages/home.yml (en y es).
+  Lo visual (canvas del hero y del fondo) está una sola vez fuera de los bloques .loc;
+  el texto se repite por idioma y site.js muestra el bloque del idioma elegido.
+  Efectos en /assets/js/home.js, estilos en /assets/css/home.css.
+{%- endcomment -%}
 {%- include stats.html -%}
 {%- assign d = site.data.pages.home -%}
+<section class="h-hero">
+  <canvas id="art" role="img" aria-label="Isometric stack of four layers: circuit board, rack server, containers and a network mesh" data-src="{{ '/assets/img/inicio.webp' | relative_url }}" data-src-m="{{ '/assets/img/inicio-m.webp' | relative_url }}"></canvas>
+  {%- for lang in site.languages %}
+  <div class="loc h-wrap h-in" data-loc="{{ lang }}" lang="{{ lang }}"{% unless forloop.first %} hidden{% endunless %}>
+    <div><span class="h-status"><span class="h-dot" aria-hidden="true"></span>{{ d.mast.status[lang] }}</span></div>
+    {%- if forloop.first %}<h1>{{ d.mast.h1[lang] }}</h1>{% else %}<p class="h1">{{ d.mast.h1[lang] }}</p>{% endif %}
+    <p class="h-thesis">{% include inline.html v=d.mast.thesis lang=lang %}</p>
+    <div class="h-cta">
+      <a class="h-btn pri" href="{{ site.links.resume[lang] | relative_url }}" download>{{ d.contact.resume[lang] }} <span aria-hidden="true">↓</span></a>
+      <a class="h-btn" href="mailto:{{ site.links.email }}">{{ d.contact.email[lang] }}</a>
+      <a class="h-btn" href="{{ site.links.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="h-btn" href="{{ site.links.github }}">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <dl class="h-facts">
+      {%- for f in d.mast.facts %}
+      <div><dt>{{ f.l[lang] }}</dt><dd>{{ f.v[lang] }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+  {%- endfor %}
+</section>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<script type="application/json" id="banners">{{ site.data.banners | jsonify }}</script>
 {%- for lang in site.languages %}
 <div class="loc" data-loc="{{ lang }}" lang="{{ lang }}"{% unless forloop.first %} hidden{% endunless %}>
-<div class="wrap">
-  <header class="mast mast-home">
-    <div class="eyebrow">{{ d.mast.eyebrow[lang] }}</div>
-    <h1>{{ d.mast.h1[lang] }}</h1>
-    <p class="thesis">{% include inline.html v=d.mast.thesis lang=lang %}</p>
-    <div class="byline">
-      <div>{{ d.mast.byline[lang] }}</div>
-      <div class="flinks"><a href="{{ site.links.resume[lang] | relative_url }}" download>{{ d.contact.resume[lang] }}</a> · <a href="{{ site.links.github }}">GitHub</a> · <a href="{{ site.links.linkedin }}">LinkedIn</a></div>
-    </div>
-  </header>
-
-  <hr class="hr">
-
-  <section id="work-{{ lang }}">
-    <div class="snum">{{ d.intro.snum[lang] }}</div>
-    <h2>{{ d.intro.h2[lang] }}</h2>
-    <p>{% include inline.html v=d.intro.p lang=lang %}</p>
-    <div class="proj">
+<main class="h-main">
+  <section class="h-sec" id="work-{{ lang }}"><div class="h-wrap">
+    <div class="h-head"><div><div class="h-snum">{{ d.intro.snum[lang] }}</div><h2>{{ d.intro.h2[lang] }}</h2></div>
+      <p>{% include inline.html v=d.intro.p lang=lang %}</p></div>
+    <div class="h-projects">
       {%- for p in d.projects %}
-      <a class="proj-card" href="{{ p.href | relative_url }}">
-        <span class="proj-eyebrow">{{ p.eyebrow[lang] }}</span>
-        <span class="proj-title">{{ p.title[lang] }}</span>
-        <span class="proj-blurb">{% include inline.html v=p.blurb lang=lang %}</span>
-        <span class="proj-stats">
-          {%- for st in p.stats %}<span><b>{% include kv.html v=st.v %}</b>{{ st.l[lang] }}</span>{% endfor -%}
-        </span>
-        <span class="proj-go" aria-hidden="true">→</span>
+      <a class="h-proj" href="{{ p.href | relative_url }}">
+        <div class="pic"><img src="{{ p.img | relative_url }}" alt="{{ p.alt[lang] }}" loading="lazy" decoding="async"></div>
+        <div class="b">
+          <div class="h-eye">{{ p.eyebrow[lang] }}</div>
+          <h3>{{ p.title[lang] }}</h3>
+          <p>{% include inline.html v=p.blurb lang=lang %}</p>
+          <div class="h-kpis">{%- for st in p.stats %}<div><b>{% include kv.html v=st.v %}</b><span>{{ st.l[lang] }}</span></div>{% endfor -%}</div>
+          <span class="go">{{ d.intro.go[lang] }} <span aria-hidden="true">→</span></span>
+        </div>
       </a>
       {%- endfor %}
     </div>
-  </section>
+  </div></section>
 
-  <hr class="hr">
-
-  <section id="method-{{ lang }}">
-    <div class="snum">{{ d.method.snum[lang] }}</div>
-    <h2>{{ d.method.h2[lang] }}</h2>
-    <div class="prac">
+  <section class="h-sec h-method" id="method-{{ lang }}"><div class="h-wrap">
+    <div class="h-head"><div><div class="h-snum">{{ d.method.snum[lang] }}</div><h2>{{ d.method.h2[lang] }}</h2></div><p>{{ d.method.p[lang] }}</p></div>
+    <div class="grid">
       {%- for it in d.method.items %}
-      <div><h4>{{ it.h[lang] }}</h4><p>{% include inline.html v=it.p lang=lang %}</p></div>
+      <div class="it"><div class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div><h3>{{ it.h[lang] }}</h3><p>{% include inline.html v=it.p lang=lang %}</p></div>
       {%- endfor %}
     </div>
-  </section>
+  </div></section>
 
-  <hr class="hr">
-
-  <section id="stack-{{ lang }}">
-    <div class="snum">{{ d.stack.snum[lang] }}</div>
-    <h2>{{ d.stack.h2[lang] }}</h2>
-    <div class="stack">
+  <section class="h-sec" id="stack-{{ lang }}"><div class="h-wrap">
+    <div class="h-head"><div><div class="h-snum">{{ d.stack.snum[lang] }}</div><h2>{{ d.stack.h2[lang] }}</h2></div>
+      <div class="h-legend"><span>{{ d.stack.legend.confident[lang] }}</span><span class="u">{{ d.stack.legend.used[lang] }}</span></div></div>
+    <div class="h-stack">
       {%- for g in d.stack.groups %}
-      <div class="sgroup"><div class="sl">{{ g.l[lang] }}</div><div class="chips">
+      <div class="grp"><h3><small>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</small>{{ g.l[lang] }}</h3><div class="chips">
         {%- for c in g.chips %}<span class="chip">{% include t.html v=c lang=lang %}</span>{% endfor -%}
+        {%- for c in g.used %}<span class="chip u">{% include t.html v=c lang=lang %}</span>{% endfor -%}
       </div></div>
       {%- endfor %}
     </div>
+  </div></section>
+
+  <section class="h-sec h-code" id="code-{{ lang }}">
+    <div class="h-wrap"><div class="h-head"><div><div class="h-snum">{{ d.code.snum[lang] }}</div><h2>{{ d.code.h2[lang] }}</h2></div><p>{{ d.code.p[lang] }}</p></div>
+      <div class="h-codebar"><button type="button" class="h-toggle" aria-pressed="false" data-on="{{ d.code.grid_on[lang] }}" data-off="{{ d.code.grid_off[lang] }}">{{ d.code.grid_on[lang] }}</button></div></div>
+    <div class="h-marq"><div class="h-track" data-upd="{{ d.code.updated[lang] }}" data-open="{{ d.code.open[lang] }}" data-stars="{{ d.code.stars[lang] }}" data-forks="{{ d.code.forks[lang] }}" data-issues="{{ d.code.issues[lang] }}" data-contrib="{{ d.code.contrib[lang] }}" data-contrib1="{{ d.code.contrib1[lang] }}" data-lang="{{ lang }}">
+      <a class="h-repo fallback" href="{{ site.links.github }}"><div class="b"><h3>{{ d.code.fallback[lang] }} ↗</h3></div></a>
+    </div></div>
   </section>
+</main>
 
-  <hr class="hr">
-
-  <section id="contact-{{ lang }}">
-    <div class="snum">{{ d.contact.snum[lang] }}</div>
-    <h2>{{ d.contact.h2[lang] }}</h2>
-    <p>{% include inline.html v=d.contact.p lang=lang %}</p>
-    <div class="contact">
-      <a class="cbtn pri" href="{{ site.links.resume[lang] | relative_url }}" download>{{ d.contact.resume[lang] }}</a>
-      <a class="cbtn" href="mailto:{{ site.links.email }}">{{ d.contact.email[lang] }}</a>
-      <a class="cbtn" href="{{ site.links.linkedin }}">LinkedIn</a>
-      <a class="cbtn" href="{{ site.links.github }}">GitHub</a>
-    </div>
-    <p class="cmail">{{ site.links.email }}</p>
-  </section>
-
-  {% include footer.html lang=lang %}
-</div>
+<section class="h-contact" id="contact-{{ lang }}"><div class="h-wrap">
+  <div class="h-snum">{{ d.contact.snum[lang] }}</div>
+  <h2>{{ d.contact.h2[lang] }}</h2>
+  <p>{% include inline.html v=d.contact.p lang=lang %}</p>
+  <div class="h-cta">
+    <a class="h-btn pri" href="mailto:{{ site.links.email }}">{{ d.contact.email[lang] }}</a>
+    <a class="h-btn" href="{{ site.links.resume[lang] | relative_url }}" download>{{ d.contact.resume[lang] }} <span aria-hidden="true">↓</span></a>
+    <a class="h-btn" href="{{ site.links.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>
+    <a class="h-btn" href="{{ site.links.github }}">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="h-mail">{{ site.links.email }}</p>
+</div></section>
+<footer class="h-foot"><div class="h-wrap">
+  <div><b>{{ site.author }}</b> · {{ site.data.ui.footer_degree[lang] }}</div>
+  <div>{{ site.data.ui.footer_note[lang] }}</div>
+</div></footer>
 </div>
 {%- endfor %}
