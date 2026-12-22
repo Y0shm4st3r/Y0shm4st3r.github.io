@@ -23,7 +23,7 @@ mast:
     - l: { en: Degree, es: Grado }
       v: { en: B.S. Computer Engineering, es: B.S. Ingeniería de Computadoras }
     - l: { en: GPA, es: Promedio }
-      v: { en: 3.89 / 4.00, es: 3.89 / 4.00 }
+      v: { en: 3.92 / 4.00, es: 3.92 / 4.00 }
     - l: { en: Graduation, es: Graduación }
       v: { en: December 2029, es: Diciembre 2029 }
     - l: { en: Based in, es: Desde }
