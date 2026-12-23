@@ -332,9 +332,13 @@
   .cbtn:hover{transform:translateY(-1px)}
   .mast-img{margin:1.5rem 0 0;background:#060405;border-radius:1rem;overflow:hidden;aspect-ratio:4/3}
   .mast-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* el título mide según su columna, para que una palabra larga no se salga ni quede debajo de la imagen */
+  .mast-txt{container-type:inline-size;min-width:0}
+  .mast-txt h1,.mast-txt .h1{font-size:min(4.25rem,12cqi)}
   @media(min-width:900px){
     .mast-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
-    .mast-top .mast-img{margin:0}
+    .mast-top .mast-img{margin:0;aspect-ratio:1/1}
+    .mast-top .mast-img img{object-position:100% 50%}
   }
 
   /* ---------- fondo animado de las subpáginas (assets/js/bg.js) ----------
