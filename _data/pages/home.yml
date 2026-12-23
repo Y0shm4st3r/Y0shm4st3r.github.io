@@ -10,9 +10,9 @@ mast:
     es: Joshua<br>García Nieves
   thesis:
     en: |-
-      I run the self-hosted infrastructure my household uses every day, rebuild machines from the firmware up, and write down what broke - including when it was me.
+      I run the infrastructure my household uses every day and write down what breaks, including when it was me.
     es: |-
-      Opero la infraestructura self-hosted que mi casa usa a diario, reconstruyo máquinas desde el firmware y documento lo que se rompió, incluso cuando el error fue mío.
+      Opero la infraestructura que mi casa usa a diario y documento lo que se rompe, incluso cuando el error fue mío.
   byline:
     en: Second-year Computer Engineering student, UAGM Gurabo · Self-taught in IT, networking and electronics
     es: Estudiante de segundo año de Ingeniería de Computadoras, UAGM Gurabo · Autodidacta en IT, redes y electrónica
@@ -117,10 +117,25 @@ projects:
       - v: 'auto:open'
         l: { en: open or abandoned, es: abiertos o abandonados }
 
+# Otros proyectos, debajo de las tres tarjetas
+also:
+  h: { en: I also build, es: También construyo }
+  items:
+    - href: https://github.com/UnsyncLabs/dojo-learn
+      n: Dojo
+      p:
+        en: An open source app to learn programming with lessons and hands-on challenges. It runs on your own computer.
+        es: Una app de código abierto para aprender a programar con lecciones y retos prácticos. Corre en tu computadora.
+    - href: https://kyumoss.app
+      n: Kyumoss
+      p:
+        en: Notes, plans and health for a family, on their own server. I build it with a teammate; the alpha is on its way.
+        es: Notas, planes y salud de una familia, en su propio servidor. Lo hago con un compañero de equipo; la alfa está al llegar.
+
 method:
   snum:
-    en: 02 - Method
-    es: 02 - Método
+    en: 03 - Method
+    es: 03 - Método
   h2:
     en: How I work
     es: Cómo trabajo
@@ -195,11 +210,29 @@ method:
 
 stack:
   snum:
-    en: 03 - Technologies
-    es: 03 - Tecnologías
+    en: 02 - Technologies
+    es: 02 - Tecnologías
   h2:
-    en: What I actually use
-    es: Lo que de verdad uso
+    en: Layer by layer, what I actually use
+    es: Capa por capa, lo que de verdad uso
+  # Cada capa de la torre enseña uno o dos grupos de abajo (g = posición en groups, desde 0)
+  layers:
+    - img: red
+      g: [0]
+      h: { en: The network, es: La red }
+      p: { en: "Four VLANs, a virtualized firewall and the rules between them.", es: "Cuatro VLANs, un firewall virtualizado y las reglas entre ellas." }
+    - img: contenedores
+      g: [1, 2]
+      h: { en: The services, es: Los servicios }
+      p: { en: "About 22 services my home uses every day, on two hypervisors and three ZFS pools.", es: "Unos 22 servicios que mi casa usa a diario, sobre dos hipervisores y tres pools ZFS." }
+    - img: servidor
+      g: [5, 6]
+      h: { en: The system, es: El sistema }
+      p: { en: "Linux, scripts and support, plus AI agents that follow plans I write.", es: "Linux, scripts y soporte, más agentes de IA que siguen planes que yo escribo." }
+    - img: placa
+      g: [3, 4]
+      h: { en: The hardware, es: El hardware }
+      p: { en: "I repair, solder, measure and fabricate, from the multimeter to the printed part.", es: "Reparo, sueldo, mido y fabrico, del multímetro a la pieza impresa." }
   legend:
     confident: { en: Use regularly, es: Uso a diario }
     used: { en: Have used, es: He usado }

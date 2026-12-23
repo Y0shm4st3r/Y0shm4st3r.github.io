@@ -1,5 +1,5 @@
 /* Copyright Joshua Garcia Nieves (Y0shm4st3r). Escrito con Claude.
-   Efectos de la portada: hero (foto que oscila con ASCII en ondas), fondo ASCII con "links" que reacciona al mouse,
+   Efectos de la portada: capas de la torre, fondo ASCII con "links" que reacciona al mouse,
    barra superior oscura sobre el hero y repos de GitHub en vivo. Sin dependencias. */
 (function () {
   'use strict';
@@ -10,66 +10,18 @@
   function onScroll() { if (bar && hero) bar.classList.toggle('solid', scrollY > hero.offsetHeight - 60); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- HERO: dos ondas cruzadas deciden, celda a celda, si se ve la foto o el carácter ----------
-     La capa ASCII se dibuja una vez; cada frame solo se calcula una máscara de 1 píxel por celda. */
-  (function () {
-    var cv = document.getElementById('art'); if (!cv) return;
-    var cx = cv.getContext('2d'), img = new Image(), RAMP = ' .:-=+*#%@', CELL = 10; // en celular 6: con 10 la imagen se ve muy gruesa
-    var dpr, grid = null, layer = null, mask = null, tmp = null, vis = true, last = 0, t0 = performance.now();
-    function layout() {
-      var r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); layer = null;
-      if (!img.complete || !img.naturalWidth || !r.width) return;
-      var narrow = matchMedia('(max-width:680px)').matches; CELL = narrow ? 6 : 10;
-      var s = Math.min(r.width / img.width, r.height / img.height) * (narrow ? 1 : 1.08);
-      var w = img.width * s, h = img.height * s, x = narrow ? (r.width - w) / 2 : r.width - w + w * .04, y = (r.height - h) / 2;
-      var cols = Math.ceil(r.width / CELL), rows = Math.ceil(r.height / (CELL * 1.6));
-      var off = document.createElement('canvas'); off.width = cols; off.height = rows; var oc = off.getContext('2d');
-      oc.fillStyle = '#060405'; oc.fillRect(0, 0, cols, rows);
-      oc.drawImage(img, x / CELL, y / (CELL * 1.6), w / CELL, h / (CELL * 1.6));
-      grid = { cols: cols, rows: rows, d: oc.getImageData(0, 0, cols, rows).data, x: x, y: y, w: w, h: h, cw: CELL, ch: CELL * 1.6 };
+  /* ---------- capas: la que se está leyendo se enciende en la torre abierta ---------- */
+  document.querySelectorAll('.cp').forEach(function (cp) {
+    var torre = cp.querySelector('.cp-torre'), pasos = [].slice.call(cp.querySelectorAll('.cp-paso'));
+    var act = -1;
+    function mira() { // la última capa cuyo título ya pasó de los dos tercios de la pantalla
+      if (!cp.offsetParent) return; var n = 0;
+      pasos.forEach(function (p, i) { if (p.firstElementChild.getBoundingClientRect().top < innerHeight * .68) n = i; });
+      if (n === act) return; act = n; torre.dataset.on = n; pasos.forEach(function (p, i) { p.classList.toggle('on', i === n); });
     }
-    function build() {
-      var g = grid; layer = document.createElement('canvas'); layer.width = cv.width; layer.height = cv.height;
-      var a = layer.getContext('2d'); a.setTransform(dpr, 0, 0, dpr, 0, 0);
-      a.fillStyle = '#060405'; a.fillRect(0, 0, g.cols * g.cw, g.rows * g.ch);
-      a.font = (g.ch * .9) + 'px "IBM Plex Mono", monospace'; a.textBaseline = 'top';
-      for (var j = 0; j < g.rows; j++) for (var i = 0; i < g.cols; i++) {
-        var k = (j * g.cols + i) * 4, r = g.d[k], gg = g.d[k + 1], b = g.d[k + 2], L = (r * .299 + gg * .587 + b * .114) / 255;
-        if (L < .06) continue;
-        a.fillStyle = 'rgb(' + Math.min(255, r * 1.5) + ',' + Math.min(255, gg * 1.5) + ',' + Math.min(255, b * 1.5) + ')';
-        a.fillText(RAMP[Math.min(RAMP.length - 1, Math.floor(Math.pow(L, .8) * RAMP.length))], i * g.cw, j * g.ch);
-      }
-      mask = document.createElement('canvas'); mask.width = g.cols; mask.height = g.rows;
-      tmp = document.createElement('canvas'); tmp.width = cv.width; tmp.height = cv.height;
-    }
-    function draw(now) {
-      var g = grid, t = (now - t0) / 1000;
-      if (!layer) build();
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = '#060405'; cx.fillRect(0, 0, cv.width, cv.height);
-      cx.drawImage(img, g.x, g.y, g.w, g.h);
-      if (RM) return;
-      var m = mask.getContext('2d'), id = m.createImageData(g.cols, g.rows), D = id.data;
-      for (var j = 0; j < g.rows; j++) { var v = j / g.rows; for (var i = 0; i < g.cols; i++) { var u = i / g.cols;
-        var w = Math.sin(u * 7 + t * 1.1) * .5 + Math.sin(v * 5 - t * .8 + u * 3) * .5 + Math.sin(t * .35) * .6;
-        D[(j * g.cols + i) * 4 + 3] = Math.min(1, Math.max(0, (w + .15) * 2.2)) * 255; } }
-      m.putImageData(id, 0, 0);
-      var tc = tmp.getContext('2d'); tc.globalCompositeOperation = 'copy'; tc.drawImage(layer, 0, 0);
-      tc.globalCompositeOperation = 'destination-in'; tc.imageSmoothingEnabled = false;
-      tc.drawImage(mask, 0, 0, g.cols * g.cw * dpr, g.rows * g.ch * dpr); tc.globalCompositeOperation = 'source-over';
-      cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(tmp, 0, 0);
-    }
-    function frame(now) {
-      requestAnimationFrame(frame);
-      if (!grid || !vis || now - last < 12) return; last = now; draw(now);
-    }
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(cv);
-    img.onload = function () { layout(); if (RM) { if (grid) draw(0); } else requestAnimationFrame(frame); };
-    // en celular, la versión recortada (sin márgenes negros) para que el dibujo se vea grande y centrado
-    img.src = matchMedia('(max-width:680px)').matches ? cv.dataset.srcM : cv.dataset.src;
-    addEventListener('resize', function () { layout(); if (RM && grid) draw(0); });
-    if (document.fonts) document.fonts.ready.then(function () { layer = null; });
-  })();
+    addEventListener('scroll', mira, { passive: true }); addEventListener('resize', mira); mira();
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) torre.classList.add('abierta'); }, { threshold: .6 }).observe(torre);
+  });
 
   /* ---------- FONDO: rejilla ASCII; "links" azules la recorren; el mouse empuja y enciende en azul;
      al pasar por una tarjeta de proyecto el fondo se aparta y se ilumina a su alrededor ---------- */
@@ -79,7 +31,8 @@
     // Valores elegidos por y0sh en el panel de la maqueta (2026-12-16)
     var P = { fuerza: 6, radio: 220, brilloR: 140, brillo: .79, margen: 36, curva: 1.6, halo: 95, haloA: .51,
               resorte: .05, friccion: .65, alfa: .02, celda: 15, paq: 1, vel: 1, estela: .81 };
-    var CH = '01<>/{}[]=+-*#', ACC = '57,135,229';
+    if (innerWidth < 760) P.paq = .5; // en celular casi todo es texto: menos letras cruzándolo
+    var BR = innerWidth < 760 ? .4 : .9, CH = '01<>/{}[]=+-*#', ACC = '57,135,229';
     var W, H, dpr, GX, GY, cols, rows, pts = [], packets = [], atlas = null, mx = -1e4, my = -1e4, hov = null, last = 0, on = true;
     function ink() { var c = getComputedStyle(document.body).color.match(/\d+/g); return c ? c.slice(0, 3).join(',') : '238,234,227'; }
     function push(x, y, r) {
@@ -129,7 +82,7 @@
         var g = glow(x, y, r), a = P.alfa, row = 0;
         if (g > .05 && Math.random() < .08 || Math.random() < .002) p.ci = Math.random() * 14 | 0;
         if (g > .02) { a = Math.max(a, g); row = 1; }
-        if (p.hot > .02) { a = Math.max(a, p.hot * .9); row = 1; p.hot *= P.estela; }
+        if (p.hot > .02) { a = Math.max(a, p.hot * BR); row = 1; p.hot *= P.estela; }
         if (a < .01) continue;
         cx.globalAlpha = a; cx.drawImage(atlas.c, p.ci * atlas.w, row * atlas.h, atlas.w, atlas.h, x, y, GX, GY);
       }
@@ -138,7 +91,13 @@
     addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
     document.addEventListener('pointerleave', function () { mx = my = -1e4; });
     // solo las 3 tarjetas de proyecto apartan el fondo; el resto de la página no
-    document.addEventListener('pointerover', function (e) { hov = e.target.closest ? e.target.closest('.h-proj') : null; });
+    document.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse') hov = e.target.closest ? e.target.closest('.h-proj') : null; });
+    // sin mouse, la tarjeta que está en el centro de la pantalla hace de "hover"
+    if (matchMedia('(hover: none)').matches) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+        e.target.classList.toggle('foco', e.isIntersecting); if (e.isIntersecting) hov = e.target; else if (hov === e.target) hov = null; }); }, { rootMargin: '-50% 0px -49% 0px' });
+      document.querySelectorAll('.h-proj').forEach(function (c) { io.observe(c); });
+    }
     document.addEventListener('visibilitychange', function () { on = !document.hidden; });
     addEventListener('resize', size);
     if (document.fonts) document.fonts.ready.then(function () { atlas = null; });

@@ -10,6 +10,7 @@
 <script type="application/json" id="layers-data">{"names": {{ site.data.layers | jsonify }}, "log": {{ site.data.layer_log | jsonify }}, "ui": {{ site.data.ui.matrix | jsonify }} }</script>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 {%- if page.layout == 'home' %}
+<script src="{{ '/assets/js/torre.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
 {%- elsif page.layout == 'project' %}
 <script src="{{ '/assets/js/bg.js' | relative_url }}" defer></script>
