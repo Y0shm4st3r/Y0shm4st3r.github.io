@@ -171,7 +171,7 @@
 
   var M = { homelab: NET, ender3: PRINT, troubleshooting: LOG }[kind]; if (!M) return;
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); st = {}; M.init();
   }
   function frame(now) {
@@ -181,6 +181,7 @@
   }
   addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
   document.addEventListener('visibilitychange', function () { on = !document.hidden; });
-  addEventListener('resize', size);
+  // la barra del navegador del celular cambia solo la altura: eso no debe reiniciar el fondo
+  addEventListener('resize', function () { if (innerWidth !== W || cv.clientHeight > H) size(); });
   size(); requestAnimationFrame(frame);
 })();

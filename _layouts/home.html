@@ -5,14 +5,15 @@ body_class: home
 {%- comment -%}
   Copyright Joshua Garcia Nieves (Y0shm4st3r). Escrito con Claude.
   Portada a ancho completo. Los textos salen de _data/pages/home.yml (en y es).
-  Lo visual (canvas del hero y del fondo) está una sola vez fuera de los bloques .loc;
+  Lo visual del hero y del fondo está una sola vez fuera de los bloques .loc;
   el texto se repite por idioma y site.js muestra el bloque del idioma elegido.
-  Efectos en /assets/js/home.js, estilos en /assets/css/home.css.
+  La torre se dibuja en /assets/js/torre.js; los demás efectos en /assets/js/home.js, estilos en /assets/css/home.css.
 {%- endcomment -%}
 {%- include stats.html -%}
 {%- assign d = site.data.pages.home -%}
 <section class="h-hero">
-  <canvas id="art" role="img" aria-label="Isometric stack of four layers: circuit board, rack server, containers and a network mesh" data-src="{{ '/assets/img/inicio.webp' | relative_url }}" data-src-m="{{ '/assets/img/inicio-m.webp' | relative_url }}"></canvas>
+  <canvas class="torre" data-torre="foto" role="img" aria-label="Isometric tower of four layers: network mesh, containers, rack server and circuit board" data-src="{{ '/assets/img/inicio-m.webp' | relative_url }}" data-trazos="{{ '/assets/img/torre-trazos.json' | relative_url }}"></canvas>
+  <noscript><img class="torre" src="{{ '/assets/img/inicio-m.webp' | relative_url }}" alt=""></noscript>
   {%- for lang in site.languages %}
   <div class="loc h-wrap h-in" data-loc="{{ lang }}" lang="{{ lang }}"{% unless forloop.first %} hidden{% endunless %}>
     <div><span class="h-status"><span class="h-dot" aria-hidden="true"></span>{{ d.mast.status[lang] }}</span></div>
@@ -21,8 +22,8 @@ body_class: home
     <div class="h-cta">
       <a class="h-btn pri" href="{{ site.links.resume[lang] | relative_url }}" download>{{ d.contact.resume[lang] }} <span aria-hidden="true">↓</span></a>
       <a class="h-btn" href="mailto:{{ site.links.email }}">{{ d.contact.email[lang] }}</a>
-      <a class="h-btn" href="{{ site.links.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="h-btn" href="{{ site.links.github }}">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="h-btn alt" href="{{ site.links.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="h-btn alt" href="{{ site.links.github }}">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <dl class="h-facts">
       {%- for f in d.mast.facts %}
@@ -55,26 +56,47 @@ body_class: home
       </a>
       {%- endfor %}
     </div>
-  </div></section>
-
-  <section class="h-sec h-method" id="method-{{ lang }}"><div class="h-wrap">
-    <div class="h-head"><div><div class="h-snum">{{ d.method.snum[lang] }}</div><h2>{{ d.method.h2[lang] }}</h2></div><p>{{ d.method.p[lang] }}</p></div>
-    <div class="grid">
-      {%- for it in d.method.items %}
-      <div class="it"><div class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div><h3>{{ it.h[lang] }}</h3><p>{% include inline.html v=it.p lang=lang %}</p></div>
+    <div class="h-also"><h3>{{ d.also.h[lang] }}</h3>
+      {%- for it in d.also.items %}
+      <a href="{{ it.href }}"><b>{{ it.n }} <span aria-hidden="true">↗</span></b><span>{{ it.p[lang] }}</span></a>
       {%- endfor %}
     </div>
   </div></section>
 
-  <section class="h-sec" id="stack-{{ lang }}"><div class="h-wrap">
-    <div class="h-head"><div><div class="h-snum">{{ d.stack.snum[lang] }}</div><h2>{{ d.stack.h2[lang] }}</h2></div>
-      <div class="h-legend"><span>{{ d.stack.legend.confident[lang] }}</span><span class="u">{{ d.stack.legend.used[lang] }}</span></div></div>
-    <div class="h-stack">
-      {%- for g in d.stack.groups %}
-      <div class="grp"><h3><small>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</small>{{ g.l[lang] }}</h3><div class="chips">
-        {%- for c in g.chips %}<span class="chip">{% include t.html v=c lang=lang %}</span>{% endfor -%}
-        {%- for c in g.used %}<span class="chip u">{% include t.html v=c lang=lang %}</span>{% endfor -%}
-      </div></div>
+  <section class="h-sec h-capas" id="stack-{{ lang }}"><div class="h-wrap">
+    <div class="h-head"><div><div class="h-snum">{{ d.stack.snum[lang] }}</div><h2>{{ d.stack.h2[lang] }}</h2></div></div>
+    <div class="cp">
+      <div class="cp-torre" aria-hidden="true" data-on="0">
+        {%- for c in d.stack.layers %}
+        <img src="{{ '/assets/img/capa-' | append: c.img | append: '.webp' | relative_url }}" alt="" loading="lazy" decoding="async" style="--i:{{ forloop.index0 }}">
+        {%- endfor %}
+      </div>
+      <div class="cp-pasos">
+        {%- for c in d.stack.layers %}
+        <div class="cp-paso">
+          <h3>{{ c.h[lang] }}</h3><p>{{ c.p[lang] }}</p>
+          {%- for i in c.g %}{% assign g = d.stack.groups[i] %}
+          <div class="cp-grupo">
+            <h4>{{ g.l[lang] }}</h4>
+            <div class="cp-uso">{{ d.stack.legend.confident[lang] }}</div>
+            <ul>{%- for x in g.chips %}<li>{% include t.html v=x lang=lang %}</li>{% endfor -%}</ul>
+            {%- if g.used %}
+            <div class="cp-uso">{{ d.stack.legend.used[lang] }}</div>
+            <ul class="u">{%- for x in g.used %}<li>{% include t.html v=x lang=lang %}</li>{% endfor -%}</ul>
+            {%- endif %}
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div></section>
+
+  <section class="h-sec h-method" id="method-{{ lang }}"><div class="h-wrap">
+    <div class="h-head"><div><div class="h-snum">{{ d.method.snum[lang] }}</div><h2>{{ d.method.h2[lang] }}</h2></div><p>{{ d.method.p[lang] }}</p></div>
+    <div class="grid" tabindex="0" role="group" aria-label="{{ d.method.h2[lang] }}">
+      {%- for it in d.method.items %}
+      <div class="it"><div class="n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div><h3>{{ it.h[lang] }}</h3><p>{% include inline.html v=it.p lang=lang %}</p></div>
       {%- endfor %}
     </div>
   </div></section>
@@ -88,7 +110,9 @@ body_class: home
   </section>
 </main>
 
-<section class="h-contact" id="contact-{{ lang }}"><div class="h-wrap">
+<section class="h-contact" id="contact-{{ lang }}">
+<canvas class="torre" data-torre="lineas" aria-hidden="true" data-trazos="{{ '/assets/img/torre-plano.json' | relative_url }}"></canvas>
+<div class="h-wrap">
   <div class="h-snum">{{ d.contact.snum[lang] }}</div>
   <h2>{{ d.contact.h2[lang] }}</h2>
   <p>{% include inline.html v=d.contact.p lang=lang %}</p>

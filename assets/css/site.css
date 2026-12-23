@@ -332,9 +332,13 @@
   .cbtn:hover{transform:translateY(-1px)}
   .mast-img{margin:1.5rem 0 0;background:#060405;border-radius:1rem;overflow:hidden;aspect-ratio:4/3}
   .mast-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* el título mide según su columna, para que una palabra larga no se salga ni quede debajo de la imagen */
+  .mast-txt{container-type:inline-size;min-width:0}
+  .mast-txt h1,.mast-txt .h1{font-size:min(4.25rem,12cqi)}
   @media(min-width:900px){
     .mast-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
-    .mast-top .mast-img{margin:0}
+    .mast-top .mast-img{margin:0;aspect-ratio:1/1}
+    .mast-top .mast-img img{object-position:100% 50%}
   }
 
   /* ---------- fondo animado de las subpáginas (assets/js/bg.js) ----------
@@ -345,7 +349,7 @@
   body[data-bg] .wrap p,body[data-bg] .figcap,body[data-bg] .chart-sub,body[data-bg] .thesis{max-width:none}
   body[data-bg] .mast .thesis{max-width:46ch}
   body[data-bg] .wrap,body[data-bg] .topbar-in{max-width:var(--colw);padding-inline:clamp(1.25rem,3vw,2.5rem)}
-  body[data-bg] #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  body[data-bg] #bg{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;
     -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - var(--colw)/2 - 3rem),#0002 calc(50% - var(--colw)/2 + 2rem),#0002 calc(50% + var(--colw)/2 - 2rem),#000 calc(50% + var(--colw)/2 + 3rem),#000 100%);
             mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - var(--colw)/2 - 3rem),#0002 calc(50% - var(--colw)/2 + 2rem),#0002 calc(50% + var(--colw)/2 - 2rem),#000 calc(50% + var(--colw)/2 + 3rem),#000 100%)}
   body[data-bg] .loc{position:relative;z-index:1}
@@ -361,3 +365,20 @@
   .brief dd{margin:0;line-height:1.55}
   @media(min-width:900px){ .brief dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem} .brief dl>div{grid-template-columns:1fr;gap:.35rem} }
   @media(max-width:520px){ .brief dl>div{grid-template-columns:1fr;gap:.25rem} }
+
+  /* ---------- celular: barra de una sola fila; el selector enseña solo el otro idioma ---------- */
+  @media(max-width:759px){
+    .topbar-in,body[data-bg] .topbar-in{flex-wrap:nowrap;gap:.6rem;padding:.4rem 1rem}
+    .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .brand{padding:.6rem .3rem .6rem 0}
+    .nav{order:0;width:auto;flex:1;min-width:0;margin:0;gap:0}
+    .nav a{font-size:clamp(.62rem,2.85vw,.75rem);letter-spacing:0;padding:.75rem .3rem}
+    .topbar-in .langsw button{padding-inline:.6rem}
+    .langsw{flex:none}.langsw button[aria-pressed="true"]{display:none}
+    .langsw button{min-height:2rem}
+    /* las imágenes de cabecera tienen el objeto a la derecha */
+    .mast{padding-top:2rem}
+    .mast-img{aspect-ratio:1/1}.mast-img img{object-position:100% 50%}
+    /* los diagramas anchos se deslizan: la sombra del borde lo avisa */
+    .fig-body,.mx-scroll{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,#0003);mask-image:linear-gradient(90deg,#000 88%,#0003)}
+  }
