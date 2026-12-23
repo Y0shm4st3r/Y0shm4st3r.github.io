@@ -137,10 +137,10 @@
 .h-meta{display:flex;gap:1rem;font:.7rem var(--mono);color:var(--muted)}
 
 /* Contacto y pie: oscuros, tapan el fondo animado */
-.h-contact .torre{position:absolute;right:4%;top:6%;height:88%;aspect-ratio:837/1102}
+.h-contact .torre{position:absolute;right:4%;top:6%;height:88%;width:min(34vw,36rem);object-fit:contain}
 .h-contact .h-wrap{position:relative}
 .h-contact{overflow:hidden;position:relative;z-index:2;background:var(--art);color:#fff;padding:clamp(4rem,9vw,8rem) 0}
-.h-contact h2{font-size:clamp(2.6rem,6.6vw,6.6rem);font-weight:900;letter-spacing:-.045em;max-width:15ch;color:#fff;margin:.8rem 0 1.4rem}
+.h-contact h2{font-size:clamp(2.6rem,5.5vw,6.4rem);font-weight:900;letter-spacing:-.045em;max-width:15ch;color:#fff;margin:.8rem 0 1.4rem}
 .h-contact p{color:#C3C2B7;max-width:62ch!important}
 .h-contact .h-btn{color:#fff;border-color:#3a3a36}.h-contact .h-btn:hover{border-color:#fff}.h-contact .h-btn.pri{border-color:var(--accent)}
 .h-mail{font:.8rem var(--mono);color:#898781!important;margin-top:1.4rem}
@@ -149,7 +149,7 @@
 
 @media (max-width:1100px){.h-method .grid{grid-template-columns:1fr 1fr}}
 @media (max-width:980px){.h-projects{grid-template-columns:1fr 1fr}}
-@media (max-width:980px){.h-also{grid-template-columns:1fr 1fr}.h-also h3{grid-column:1/-1}.h-contact .torre{opacity:.45}}
+@media (max-width:980px){.h-also{grid-template-columns:1fr 1fr}.h-also h3{grid-column:1/-1}.h-contact .torre{opacity:.22}}
 @media (max-width:760px){
   .h-hero{height:auto;min-height:0;display:flex;flex-direction:column}
   .h-hero{padding:0;margin:0}.h-in{height:auto;padding-top:1.6rem}
@@ -185,7 +185,7 @@
   .h-method .grid:has(.it:hover) .it:not(:hover){opacity:1;filter:none}
   .h-codebar{margin-top:-1rem}
   .h-contact{padding-bottom:0}
-  .h-contact .torre{position:relative;display:block;opacity:1;right:auto;top:auto;height:auto;width:min(84vw,24rem);margin:0 auto -22%;}
+  .h-contact .torre{position:relative;display:block;opacity:1;right:auto;top:auto;height:auto;aspect-ratio:837/1160;width:min(84vw,24rem);margin:0 auto 2.5rem;}
   .h-contact{display:flex;flex-direction:column-reverse}
 }
 @media (prefers-reduced-motion:reduce){.home *{animation:none!important;transition:none!important}.cp-paso{opacity:1!important}}
