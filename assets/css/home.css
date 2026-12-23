@@ -69,7 +69,7 @@
 
 /* Método: el cuadro bajo el mouse sobresale y los demás se apagan, pero el fondo NO se aparta (no interrumpe la lectura) */
 .h-method .it{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s,box-shadow .35s,background .3s}
-.h-method .it:hover{transform:translate(-6px,-6px);z-index:3;box-shadow:8px 8px 0 0 var(--accent)}
+.h-method .it:hover{transform:translate(-6px,-6px);z-index:3;box-shadow:8px 8px 0 0 #060405}
 .h-method .grid:has(.it:hover) .it:not(:hover){opacity:var(--dim);filter:saturate(.6)}
 
 /* También construyo: dos enlaces cortos */
@@ -100,12 +100,15 @@
 .cp-paso li{font:500 .88rem/1.35 var(--mono);color:#fff;background:#1C3F70;border:1px solid #2F62A8;border-radius:8px;padding:.38rem .65rem}
 .cp-paso .u li{background:none;border:1px dashed #5c5b58;color:#C3C2B7}
 
-/* 03 Método: colores normales del sitio; el azul solo en el número y el borde de arriba */
+/* 03 Método: bloque azul; el texto va en tarjetas azul marino para que se lea bien */
+.h-method{background:#2368C0;color:#fff;position:relative;z-index:2}
+.h-method h2,.h-method .h-snum{color:#fff}
+.h-method .h-head p{color:#fff;font-size:1.15rem;font-weight:600}
 .h-method .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
-.h-method .it{padding:clamp(1.3rem,2vw,2rem);background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:14px}
-.h-method .n{font:900 clamp(2.4rem,3.6vw,3.6rem) var(--display);color:var(--accent);line-height:1}
-.h-method h3{font-size:clamp(1.2rem,1.5vw,1.4rem);font-weight:800;margin:1rem 0 .6rem;line-height:1.15}
-.h-method p{font-size:1.02rem;line-height:1.55;margin:0;color:var(--ink)}
+.h-method .it{padding:clamp(1.3rem,2vw,2rem);background:#0A1C38;border-radius:14px}
+.h-method .n{font:900 clamp(2.4rem,3.6vw,3.6rem) var(--display);color:#7DB4FF;line-height:1}
+.h-method h3{font-size:clamp(1.25rem,1.6vw,1.45rem);font-weight:800;margin:1rem 0 .6rem;line-height:1.15;color:#fff}
+.h-method p{font-size:1.05rem;line-height:1.55;margin:0;color:#F1F5FB}
 
 /* 04 GitHub: cinta de ancho completo */
 .h-code{border-top:1px solid var(--rule)}
