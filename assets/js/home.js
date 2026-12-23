@@ -49,7 +49,7 @@
       return g;
     }
     function size() {
-      dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+      dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = cv.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       GX = P.celda; GY = Math.round(P.celda * 1.47); cols = Math.ceil((W + GX) / GX); rows = Math.ceil((H + GY) / GY);
       pts = []; packets = []; atlas = null;
@@ -99,7 +99,8 @@
       document.querySelectorAll('.h-proj').forEach(function (c) { io.observe(c); });
     }
     document.addEventListener('visibilitychange', function () { on = !document.hidden; });
-    addEventListener('resize', size);
+    // en celular la barra del navegador aparece y desaparece al bajar: eso no debe reiniciar el fondo
+    addEventListener('resize', function () { if (innerWidth !== W || cv.clientHeight > H) size(); });
     if (document.fonts) document.fonts.ready.then(function () { atlas = null; });
     size(); requestAnimationFrame(frame);
   })();
